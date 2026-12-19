@@ -1,4 +1,4 @@
 <Solution>
-  <Project Path="Spotify.Web/Spotify.Web.csproj" />
+  <Project Path="src/Spotify.Web/Spotify.Web.csproj" />
   <Project Path="src/Spotify.Core/Spotify.Core.csproj" />
 </Solution>
