@@ -7,7 +7,11 @@
     </PropertyGroup>
 
     <ItemGroup>
+      <Folder Include="Data\" />
       <Folder Include="Entities\" />
+      <Folder Include="Identity\" />
+      <Folder Include="Interfaces\" />
+      <Folder Include="Services\" />
     </ItemGroup>
 
 </Project>
