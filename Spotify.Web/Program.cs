@@ -1,7 +1,11 @@
+using Spotify.Core.Services;
+using Spotify.Core.Services.Interfaces;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+builder.Services.AddScoped<ISongServices,SongServices>();
 
 var app = builder.Build();
 

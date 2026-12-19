@@ -6,4 +6,8 @@
         <ImplicitUsings>enable</ImplicitUsings>
     </PropertyGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\src\Spotify.Core\Spotify.Core.csproj" />
+    </ItemGroup>
+
 </Project>
