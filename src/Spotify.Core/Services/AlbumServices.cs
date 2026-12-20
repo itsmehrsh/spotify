@@ -5,37 +5,30 @@ using Spotify.Core.Services.Interfaces;
 
 namespace Spotify.Core.Services;
 
-public class AlbumService : IAlbumService
+public class AlbumService(AppDbContext context) : IAlbumService
 {
-    private readonly AppDbContext _context;
+    public async Task<IEnumerable<Album>> GetAllAsync(CancellationToken ct)
+        => await context.Albums.AsNoTracking().ToListAsync(ct);  //Expression-bodied Method
 
-    public AlbumService(AppDbContext context)
-    {
-        _context = context;
-    }
+    public async Task<Album?> GetByIdAsync(int id,CancellationToken ct)
+        => await context.Albums.FindAsync([id],ct);
 
-    public async Task<IEnumerable<Album>> GetAllAsync()
-        => await _context.Albums.AsNoTracking().ToListAsync();
-
-    public async Task<Album?> GetByIdAsync(int id)
-        => await _context.Albums.FindAsync(id);
-
-    public async Task<IEnumerable<Album>> GetByArtistIdAsync(int artistId)
-        => await _context.Albums
+    public async Task<IEnumerable<Album>> GetByArtistIdAsync(int artistId,CancellationToken ct)
+        => await context.Albums
             .Where(a => a.ArtistId == artistId)
             .AsNoTracking()
-            .ToListAsync();
+            .ToListAsync(ct);
 
-    public async Task<Album> CreateAsync(Album album)
+    public async Task<Album> CreateAsync(Album album,CancellationToken ct)
     {
-        _context.Albums.Add(album);
-        await _context.SaveChangesAsync();
+        context.Albums.Add(album);
+        await context.SaveChangesAsync(ct);
         return album;
     }
 
-    public async Task<bool> UpdateAsync(Album album)
+    public async Task<bool> UpdateAsync(Album album,CancellationToken ct)
     {
-        var existing = await _context.Albums.FindAsync(album.Id);
+        var existing = await context.Albums.FindAsync([album.Id],ct);
         if (existing is null) return false;
 
         existing.Title = album.Title;
@@ -43,17 +36,17 @@ public class AlbumService : IAlbumService
         existing.CoverImagePath = album.CoverImagePath;
         existing.ArtistId = album.ArtistId;
 
-        await _context.SaveChangesAsync();
+        await context.SaveChangesAsync(ct);
         return true;
     }
 
-    public async Task<bool> DeleteAsync(int id)
+    public async Task<bool> DeleteAsync(int id,CancellationToken ct)
     {
-        var existing = await _context.Albums.FindAsync(id);
+        var existing = await context.Albums.FindAsync([id],ct);
         if (existing is null) return false;
 
-        _context.Albums.Remove(existing);
-        await _context.SaveChangesAsync();
+        context.Albums.Remove(existing);
+        await context.SaveChangesAsync(ct);
         return true;
     }
 }
