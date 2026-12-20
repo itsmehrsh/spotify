@@ -1,7 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using Spotify.Core.Data;
 using Spotify.Core.Entities;
-using Spotify.Core.Interfaces;
+using Spotify.Core.Services.Interfaces;
+
+namespace Spotify.Core.Services;
 
 public class AlbumService : IAlbumService
 {

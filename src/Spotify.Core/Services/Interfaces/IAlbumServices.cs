@@ -1,6 +1,6 @@
 using Spotify.Core.Entities;
 
-namespace Spotify.Core.Interfaces;
+namespace Spotify.Core.Services.Interfaces;
 public interface IAlbumService
 {
     Task<IEnumerable<Album>> GetAllAsync();

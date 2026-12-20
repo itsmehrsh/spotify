@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 
-namespace Spotify.Core.Entities;
+namespace Spotify.Core.Services;
 
 public class ApplicationUserServices : IdentityUser<Guid>
 {

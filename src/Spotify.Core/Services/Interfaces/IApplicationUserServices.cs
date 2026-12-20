@@ -1,6 +1,4 @@
-using Microsoft.AspNetCore.Identity;
-
-namespace Spotify.Core.Entities;
+namespace Spotify.Core.Services.Interfaces;
 
 public interface IApplicationUserServices 
 {
