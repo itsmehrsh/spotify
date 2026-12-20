@@ -1,7 +1,13 @@
-namespace Spotify.Core.Entities;
+using Spotify.Core.Entities;
 
-public class IAlbumServices
+namespace Spotify.Core.Interfaces;
+public interface IAlbumServices
 {
-    // Task<IActionResult> CreateSong(Song song);
+    Task<IEnumerable<Album>> GetAllAsync();
+    Task<Album?> GetByIdAsync(int id);
+    Task<IEnumerable<Album>> GetByArtistIdAsync(int artistId);
+    Task<Album> CreateAsync(Album album);
+    Task<bool> UpdateAsync(Album album);
+    Task<bool> DeleteAsync(int id);
 
 }

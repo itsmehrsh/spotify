@@ -1,6 +1,6 @@
 namespace Spotify.Core.Entities;
 
-public class IListeningEventServices
+public interface IListeningEventServices
 {
     // Task<IActionResult> CreateSong(Song song);
 

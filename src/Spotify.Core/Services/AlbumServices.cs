@@ -1,3 +1,5 @@
+using Spotify.Core.Interfaces;
+
 namespace Spotify.Core.Entities;
 
 public class AlbumServices:IAlbumServices

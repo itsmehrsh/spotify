@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Spotify.Core.Entities;
 
-public class IPlaylistSongServices
+public interface IPlaylistSongServices
 {
     // Task<IActionResult> CreateSong(Song song);
 }

@@ -1,6 +1,6 @@
 namespace Spotify.Core.Entities;
 
-public class ICommentServices
+public interface ICommentServices
 {
     // Task<IActionResult> CreateSong(Song song);
 

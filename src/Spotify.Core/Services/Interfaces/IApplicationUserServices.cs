@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace Spotify.Core.Entities;
 
-public class IApplicationUserServices : IdentityUser<Guid>
+public interface IApplicationUserServices 
 {
     // Task<IActionResult> CreateSong(Song song);
 
