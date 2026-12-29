@@ -5,9 +5,17 @@ using Spotify.Core.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
+foreach (var argument in args)
+{
+    Console.WriteLine(argument);
+}
+
 // Add services to the container.
 builder.Services.AddRazorPages();
 builder.Services.AddScoped<ISongServices,SongServices>();
+builder.Services.AddScoped<IGenreServices, GenreServices>();
+builder.Services.AddScoped<IPlaylistServices, PlaylistServices>();
+builder.Services.AddScoped<ICommentServices, CommentServices>();
 
 var connectionString = builder.Configuration
                            .GetConnectionString("DefaultConnection")
