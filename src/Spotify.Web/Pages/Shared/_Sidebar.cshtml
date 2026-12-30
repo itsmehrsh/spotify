@@ -1,0 +1,60 @@
+@{
+    var currentPage = ViewContext.RouteData.Values["page"]?.ToString();
+    var isDashboard = currentPage == "/Dashboard/Index";
+    var isOverview = currentPage == "/Overview/Index";
+}
+<aside class="rm-sidebar" aria-label="ناوبری پنل مدیریت" id="adminSidebar">
+    <div class="rm-sidebar-head">
+        <div>
+            <img src="assets/images/logo-dark.svg" alt="ریتماوا" class="rm-logo-img logo-on-dark" width="1070" height="276">
+            <img src="assets/images/logo-light.svg" alt="ریتماوا" class="rm-logo-img logo-on-light" width="1070" height="276">
+            <span class="rm-admin-tag">پنل مدیریت</span>
+        </div>
+    </div>
+    <nav class="rm-nav">
+        <div class="rm-nav-label">نمای کلی</div>
+        <a class="rm-nav-link @(isDashboard ? "is-active" : "")" aria-current="@(isDashboard ? "page" : null)" data-sidebar-route asp-page="/Dashboard/Index" >
+            <span class="material-symbols-outlined" aria-hidden="true">space_dashboard</span>
+            <span class="rm-nav-text">داشبورد</span>
+        </a>
+        <a class="rm-nav-link @(isOverview ? "is-active" : "")" aria-current="@(isOverview ? "page" : null)" data-sidebar-route asp-page="/Overview/Index" >
+            <span class="material-symbols-outlined" aria-hidden="true">analytics</span>
+            <span class="rm-nav-text">نمای کلی</span>
+        </a>
+        <div class="rm-nav-label">مجموعه موسیقی</div>
+        <a class="rm-nav-link" href="../admin-songs-fa/AdminSongsFa.html">
+            <span class="material-symbols-outlined" aria-hidden="true">music_note</span>
+            <span class="rm-nav-text">آهنگ‌ها</span>
+        </a>
+        <a class="rm-nav-link" href="../admin-artists-fa/AdminArtistsFa.html">
+            <span class="material-symbols-outlined" aria-hidden="true">mic_external_on</span>
+            <span class="rm-nav-text">هنرمندان</span>
+        </a>
+        <a class="rm-nav-link" href="../admin-albums-fa/AdminAlbumsFa.html">
+            <span class="material-symbols-outlined" aria-hidden="true">album</span>
+            <span class="rm-nav-text">آلبوم‌ها</span>
+        </a>
+        <a class="rm-nav-link" href="../admin-genres-fa/AdminGenresFa.html">
+            <span class="material-symbols-outlined" aria-hidden="true">category</span>
+            <span class="rm-nav-text">سبک‌های موسیقی</span>
+        </a>
+        <div class="rm-nav-label">مدیریت</div>
+        <a class="rm-nav-link" href="../admin-comments-fa/AdminCommentsFa.html">
+            <span class="material-symbols-outlined" aria-hidden="true">forum</span>
+            <span class="rm-nav-text">دیدگاه‌ها</span>
+        </a>
+    </nav>
+    <div class="rm-sidebar-foot">
+        <button class="rm-btn rm-btn-outlined rm-btn-sm rm-full-width" id="themeToggleBtn" type="button" aria-label="تغییر پوسته">
+            <span class="material-symbols-outlined rm-icon-sm" id="themeIcon" aria-hidden="true">light_mode</span>
+            <span class="rm-theme-text" id="themeLabel">حالت روشن</span>
+        </button>
+        <div class="rm-admin-user">
+            <img src="assets/images/admin-avatar.webp" alt="" class="rm-avatar" width="64" height="64" decoding="async">
+            <div class="rm-admin-user-meta">
+                <div class="rm-user-name">سارا روشن</div>
+                <div class="rm-user-role">مدیر مجموعه</div>
+            </div>
+        </div>
+    </div>
+</aside>

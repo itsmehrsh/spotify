@@ -1,0 +1,166 @@
+@page "/dashboard";
+@model Spotify.Web.Pages.Dashboard.Index
+@{
+    ViewData["Title"] = "داشبورد";
+}
+
+<div class="rm-between">
+  <div>
+    <h1 class="rm-page-title">@ViewData["Title"]</h1>
+    <p class="rm-page-subtitle">نمای کلی مجموعه موسیقی و فعالیت‌های اخیر</p>
+  </div>
+  <div class="rm-row">
+    <a href="../admin-song-form-fa/AdminSongFormFa.html" class="rm-btn rm-btn-outlined rm-btn-sm">+ افزودن آهنگ</a>
+    <a href="../admin-artist-form-fa/AdminArtistFormFa.html" class="rm-btn rm-btn-outlined rm-btn-sm">+ افزودن هنرمند</a>
+    <a href="../admin-album-form-fa/AdminAlbumFormFa.html" class="rm-btn rm-btn-outlined rm-btn-sm">+ افزودن آلبوم</a>
+  </div>
+</div>
+<section class="rm-kpi-grid">
+  <div class="rm-kpi-card">
+    <div class="rm-between">
+      <span class="rm-muted-small">تعداد آهنگ‌ها</span>
+      <span class="material-symbols-outlined rm-text-accent" aria-hidden="true">music_note</span>
+    </div>
+    <div class="rm-kpi-val">۱٬۲۴۸</div>
+  </div>
+  <div class="rm-kpi-card">
+    <div class="rm-between">
+      <span class="rm-muted-small">تعداد هنرمندان</span>
+      <span class="material-symbols-outlined rm-text-info" aria-hidden="true">mic_external_on</span>
+    </div>
+    <div class="rm-kpi-val">۸۴</div>
+  </div>
+  <div class="rm-kpi-card">
+    <div class="rm-between">
+      <span class="rm-muted-small">تعداد آلبوم‌ها</span>
+      <span class="material-symbols-outlined rm-text-success" aria-hidden="true">album</span>
+    </div>
+    <div class="rm-kpi-val">۱۵۶</div>
+  </div>
+  <div class="rm-kpi-card">
+    <div class="rm-between">
+      <span class="rm-muted-small">تعداد سبک‌های موسیقی</span>
+      <span class="material-symbols-outlined rm-text-accent" aria-hidden="true">category</span>
+    </div>
+    <div class="rm-kpi-val">۶</div>
+  </div>
+  <div class="rm-kpi-card">
+    <div class="rm-between">
+      <span class="rm-muted-small">تعداد دیدگاه‌ها</span>
+      <span class="material-symbols-outlined rm-text-info" aria-hidden="true">forum</span>
+    </div>
+    <div class="rm-kpi-val">۳۵۶</div>
+  </div>
+</section>
+<section class="rm-grid-2">
+  <article class="rm-card">
+    <div class="rm-between">
+      <h2 class="rm-card-title">جدیدترین آهنگ‌ها</h2>
+      <a href="../admin-songs-fa/AdminSongsFa.html" class="rm-text-link">مشاهده همه</a>
+    </div>
+    <div class="rm-table-wrap">
+      <table class="rm-table">
+        <thead>
+        <tr>
+          <th scope="col">عنوان</th>
+          <th scope="col">هنرمند</th>
+          <th scope="col">مدت‌زمان</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td>
+            <div class="rm-row rm-nowrap">
+              <img src="assets/images/tehran-thumb.webp" alt="" class="rm-thumb" width="96" height="96" loading="lazy" decoding="async">
+              <a href="../admin-song-details-fa/AdminSongDetailsFa.html" class="rm-title-link">شب‌های تهران</a>
+            </div>
+          </td>
+          <td>آرمان نیک‌نژاد</td>
+          <td dir="ltr" class="rm-duration">04:12</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="rm-row rm-nowrap">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBtWsLuBjbhE4OJnvnxrjKnAF9loX3Z6hwqon99mwCSc8vwmOuF7sBU8fh6YNQiYF4PSQGrOwZBG6PthMyiETJX8ojeewK5stZ0RbD9UVs_V0WfZWnA03A_kfJb3x4aGrxnyUrOGaFJiRDMOm-zsn9_O_a2gAFcTNa1tWNEVDZpLYpfYJwtzXE6Uq2gMMF51iZHg3mI8YUvDYeohCyHE6Dc2K3tHSNpnX4ZM2eGCJ0iw1GEhMEupWUbAKdZXVZUlAs" alt="" class="rm-thumb" width="96" height="96" loading="lazy" decoding="async" data-fallback="assets/images/cover-placeholder.svg">
+              <a href="../admin-song-details-fa/AdminSongDetailsFa.html" class="rm-title-link">آخرین باران</a>
+            </div>
+          </td>
+          <td>نیما مهرآیین</td>
+          <td dir="ltr" class="rm-duration">03:48</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="rm-row rm-nowrap">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCdQnNZq4KCjPF1sw5kMxPCXfsGGfGVEfUmY6RgkgU-VkE7ziTurQa8Mt7V3Qk7PzqClzMh-n-eX8fekgw-9LMv9RAptgtYznAsct8p7W64NI8sdGHN5b_mj-J4r4pxx58rWY2rkTqklVONh4kk4vqtLrvGYdE1csl9DPpTWgRJ1C9qTJrNyXnLM-h7v5NMOmcpiVXq0slDEh0VpqDhnVEirNtxSbEMJ99D1TFg6z9z2h5Tx_SU7i8Sp3Wt" alt="" class="rm-thumb" width="96" height="96" loading="lazy" decoding="async" data-fallback="assets/images/cover-placeholder.svg">
+              <a href="../admin-song-details-fa/AdminSongDetailsFa.html" class="rm-title-link">خاطرات پاییز</a>
+            </div>
+          </td>
+          <td>سارا روشن</td>
+          <td dir="ltr" class="rm-duration">03:54</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+  <article class="rm-card">
+    <h2 class="rm-card-title">توزیع سبک‌های موسیقی</h2>
+    <div class="rm-row rm-genre-row">
+      <span class="rm-genre-label">الکترونیک</span>
+      <div class="rm-bar-track">
+        <div class="rm-bar-fill rm-progress-82"></div>
+      </div>
+      <span class="rm-genre-count">۳۴۰</span>
+    </div>
+    <div class="rm-row rm-genre-row">
+      <span class="rm-genre-label">پاپ</span>
+      <div class="rm-bar-track">
+        <div class="rm-bar-fill rm-progress-68 rm-bar-info"></div>
+      </div>
+      <span class="rm-genre-count">۲۸۵</span>
+    </div>
+    <div class="rm-row rm-genre-row">
+      <span class="rm-genre-label">سنتی</span>
+      <div class="rm-bar-track">
+        <div class="rm-bar-fill rm-progress-52 rm-bar-success"></div>
+      </div>
+      <span class="rm-genre-count">۲۱۰</span>
+    </div>
+    <div class="rm-row rm-genre-row">
+      <span class="rm-genre-label">موسیقی بی‌کلام</span>
+      <div class="rm-bar-track">
+        <div class="rm-bar-fill rm-progress-40"></div>
+      </div>
+      <span class="rm-genre-count">۱۶۸</span>
+    </div>
+  </article>
+</section>
+<section class="rm-grid-2">
+  <article class="rm-card">
+    <div class="rm-between">
+      <h2 class="rm-card-title">جدیدترین آلبوم‌ها</h2>
+      <a href="../admin-albums-fa/AdminAlbumsFa.html" class="rm-text-link">مشاهده همه</a>
+    </div>
+    <div class="rm-row rm-album-list">
+      <a href="../admin-album-details-fa/AdminAlbumDetailsFa.html" class="rm-album-card">
+        <img src="assets/images/tehran-cover.webp" alt="" class="rm-cover" width="480" height="480" loading="lazy" decoding="async">
+        <div class="rm-album-title">شب‌های تهران</div>
+        <div class="rm-muted-small">آرمان نیک‌نژاد • ۱۴۰۴</div>
+      </a>
+      <a href="../admin-album-details-fa/AdminAlbumDetailsFa.html" class="rm-album-card">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCdQnNZq4KCjPF1sw5kMxPCXfsGGfGVEfUmY6RgkgU-VkE7ziTurQa8Mt7V3Qk7PzqClzMh-n-eX8fekgw-9LMv9RAptgtYznAsct8p7W64NI8sdGHN5b_mj-J4r4pxx58rWY2rkTqklVONh4kk4vqtLrvGYdE1csl9DPpTWgRJ1C9qTJrNyXnLM-h7v5NMOmcpiVXq0slDEh0VpqDhnVEirNtxSbEMJ99D1TFg6z9z2h5Tx_SU7i8Sp3Wt" alt="" class="rm-cover" width="480" height="480" loading="lazy" decoding="async" data-fallback="assets/images/cover-placeholder.svg">
+        <div class="rm-album-title">خاطرات پاییز</div>
+        <div class="rm-muted-small">سارا روشن • ۱۴۰۳</div>
+      </a>
+    </div>
+  </article>
+  <article class="rm-card">
+    <div class="rm-between">
+      <h2 class="rm-card-title">آخرین دیدگاه‌ها</h2>
+      <a href="../admin-comments-fa/AdminCommentsFa.html" class="rm-text-link">مدیریت دیدگاه‌ها</a>
+    </div>
+    <div class="rm-comment">
+      <strong>مهسا ک.</strong> درباره <em>شب‌های تهران</em>: «تنظیم آنالوگ و فضای شبانه این قطعه فوق‌العاده است.»</div>
+    <div class="rm-comment">
+      <strong>سهراب م.</strong> درباره <em>آخرین باران</em>: «صدای پیانو در بخش میانی بسیار دلنشین شده.»</div>
+  </article>
+</section>
