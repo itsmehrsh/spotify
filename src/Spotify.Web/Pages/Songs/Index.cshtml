@@ -37,11 +37,29 @@
           <div class="rm-row"><h1 style="margin:0; font-size:26px; font-weight:800;">مدیریت آهنگ‌ها</h1><span class="rm-badge" id="songCountBadge">۵ آهنگ</span></div>
           <a href="../admin-song-form-fa/AdminSongFormFa.html" class="rm-btn rm-btn-primary"><span class="material-symbols-outlined">add</span>افزودن آهنگ</a>
         </div>
-
         <div class="rm-toolbar">
-          <div class="rm-search-wrap"><span class="material-symbols-outlined">search</span><input class="rm-input rm-search-input" id="searchInput" type="search" placeholder="جست‌وجو بر اساس عنوان یا هنرمند..." aria-label="جست‌وجو"></div>
-          <select class="rm-select" id="genreFilter" aria-label="فیلتر سبک موسیقی"><option value>همه سبک‌ها</option><option value="الکترونیک">الکترونیک</option><option value="پاپ">پاپ</option><option value="سنتی">سنتی</option><option value="بی‌کلام">بی‌کلام</option></select>
-          <select class="rm-select" aria-label="مرتب‌سازی"><option>مرتب‌سازی: جدیدترین</option><option>مرتب‌سازی: الفبایی</option></select>
+          <div class="rm-search-wrap">
+            <span class="material-symbols-outlined">search</span>
+            <input
+              class="rm-input rm-search-input"
+              id="searchInput"
+              type="search"
+              placeholder="جست‌وجو بر اساس عنوان یا هنرمند..."
+              aria-label="جست‌وجو">
+          </div>
+
+          <select class="rm-select" id="genreFilter" aria-label="فیلتر سبک موسیقی">
+            <option value="">همه سبک‌ها</option>
+            <option value="الکترونیک">الکترونیک</option>
+            <option value="پاپ">پاپ</option>
+            <option value="سنتی">سنتی</option>
+            <option value="بی‌کلام">بی‌کلام</option>
+          </select>
+
+          <select class="rm-select" aria-label="مرتب‌سازی">
+            <option value="newest">مرتب‌سازی: جدیدترین</option>
+            <option value="alphabetical">مرتب‌سازی: الفبایی</option>
+          </select>
         </div>
 
         <section class="rm-table-card" id="tableCard">
